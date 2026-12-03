@@ -98,7 +98,7 @@ document.getElementById('licbt').onclick=()=>{const v=document.getElementById('l
 })();
 </script>
 
-<div class="top">ઉચ્ચતર પગાર ધોરણ – ડેટા એન્ટ્રી અને રિપોર્ટ (PDF) <span style="font-size:11px;font-weight:400;opacity:.75;margin-left:6px">v2026-11-28-3</span></div>
+<div class="top">ઉચ્ચતર પગાર ધોરણ – ડેટા એન્ટ્રી અને રિપોર્ટ (PDF) <span style="font-size:11px;font-weight:400;opacity:.75;margin-left:6px">v2026-11-28-8</span></div>
 <div class="w"><div class="ui" id="ui"></div>
 <div id="rp"><div class="noprint res" id="res2" style="margin:0 0 10px"></div>
 <div class="noprint" style="margin-bottom:10px"><button onclick="pdf('@rp')">બધા રિપોર્ટ એકસાથે PDF</button> <button class="shb" onclick="shr('@rp')">📤 બધા શેર કરો</button>
@@ -150,8 +150,8 @@ function fitZoom(){document.querySelectorAll('.pg').forEach(p=>{p.style.zoom=1;c
 let EMP=null;try{EMP=JSON.parse(localStorage.getItem('emps4')||'null')}catch(e){}
 if(!EMP||!EMP.length)EMP=[{name:'જનક મગન પટેલ',desig:'મ.શિ.',empno:'',acct:'',grp:'E',lvl:'7',hlvl:'8',paid:'44900',due:'',from:'2022-10-25',to:''}];
 EMP.forEach(e=>{if(e.pay&&!e.paid){e.paid=e.pay;delete e.pay}});
-const EF=[['name','કર્મચારીનું નામ'],['desig','હોદ્દો'],['role','✍ સહી-સિક્કા માટે હોદ્દો','role'],['empno','Employee No.'],['acct','બેંક ખાતા નંબર'],['kind','પત્રકનો પ્રકાર','kind'],['grp','જૂથ','sel'],['lvl','હાલનું લેવલ'],['hlvl','ઉચ્ચતર લેવલ'],['paid','ચૂકવેલ બેઝીક / ફિક્સ પગાર – માસિક (કોઈ પણ સેલ)'],['due','ચૂકવવાપાત્ર બેઝીક – માસિક (ઉ.પ.ધો.: ખાલી = આપમેળે; પુરા પગાર: ભરવો જરૂરી)'],['paid6','6ઠ્ઠા પગાર પંચ મુજબ ચૂકવેલ બેઝીક – માસિક (ફક્ત ઘરભાડા માટે; 01/10/2022 પહેલાંના માસ; ખાલી = ઉપરનો બેઝીક)'],['due6','6ઠ્ઠા પગાર પંચ મુજબ ચૂકવવાપાત્ર બેઝીક – માસિક (ફક્ત ઘરભાડા માટે; 01/10/2022 પહેલાંના માસ; ખાલી = ઉપરનો બેઝીક)'],['med','માસિક મેડીકલ ભથ્થું (ફક્ત પુરા પગાર પ્રકાર માટે)'],['from','તા. ........ થી (ઉ.પ.ધો. તારીખ)','date'],['to','તારીખ સુધી (ખાલી = ઉપરની સામાન્ય તારીખ)','date'],['imon','ઇજાફાનો માસ (આ કર્મચારીને ઇજાફો ક્યારે મળે છે)','imon']];
-function drawEmps(){document.getElementById('emps').innerHTML=EMP.map((e,i)=>`<div class="ec" data-i="${i}"><button class="x" onclick="delEmp(${i})">🗑</button><b>કર્મચારી ${i+1}</b>${EF.map(([k,l,t])=>`<label>${l}</label>`+(t=='kind'?`<select data-f="${k}"><option value="U"${e[k]!='P'?' selected':''}>ઉચ્ચતર પગાર ધોરણ તફાવત</option><option value="P"${e[k]=='P'?' selected':''}>પુરા પગારમાં સમાવેશ તફાવત</option></select>`:t=='role'?`<select data-f="${k}"><option value=""${!e[k]?' selected':''}>શિક્ષકશ્રી ટેબમાં પસંદ કર્યા મુજબ</option>${RO(e[k]||'x')}</select>`:t=='imon'?`<select data-f="${k}"><option value="7"${e[k]!='1'?' selected':''}>જુલાઈ (1 જુલાઈ)</option><option value="1"${e[k]=='1'?' selected':''}>જાન્યુઆરી (1 જાન્યુઆરી)</option></select>`:t=='sel'?`<select data-f="${k}"><option value="E"${e[k]!='N'?' selected':''}>શૈક્ષણિક</option><option value="N"${e[k]=='N'?' selected':''}>બિન-શૈક્ષણિક</option></select>`:`<input data-f="${k}" ${t=='date'?'type=date':''} value="${esc(e[k]||'').replace(/"/g,'&quot;')}">`)).join('')}</div>`).join('')}
+const EF=[['name','કર્મચારીનું નામ'],['desig','હોદ્દો'],['role','✍ સહી-સિક્કા માટે હોદ્દો','role'],['empno','Employee No.'],['acct','બેંક ખાતા નંબર'],['kind','પત્રકનો પ્રકાર','kind'],['grp','જૂથ','sel'],['lvl','હાલનું લેવલ'],['hlvl','ઉચ્ચતર લેવલ'],['paid','ચૂકવેલ બેઝીક / ફિક્સ પગાર – માસિક (કોઈ પણ સેલ)'],['due','ચૂકવવાપાત્ર બેઝીક – માસિક (ઉ.પ.ધો.: ખાલી = આપમેળે; પુરા પગાર: ભરવો જરૂરી)'],['paid6','6ઠ્ઠા પગાર પંચ મુજબ ચૂકવેલ બેઝીક – “તારીખથી” ના દિવસે (ફક્ત ઘરભાડા માટે; દર વર્ષે ઇજાફાના માસે 3% કાલ્પનિક ઇજાફો આપમેળે ચડશે; 01/10/2022 પહેલાંના માસ માટે; ખાલી = ઉપરનો બેઝીક)'],['due6','6ઠ્ઠા પગાર પંચ મુજબ ચૂકવવાપાત્ર બેઝીક – “તારીખથી” ના દિવસે (ફક્ત ઘરભાડા માટે; દર વર્ષે ઇજાફાના માસે 3% કાલ્પનિક ઇજાફો આપમેળે ચડશે; 01/10/2022 પહેલાંના માસ માટે; ખાલી = ઉપરનો બેઝીક)'],['med','માસિક મેડીકલ ભથ્થું (ફક્ત પુરા પગાર પ્રકાર માટે)'],['from','તા. ........ થી (ઉ.પ.ધો. તારીખ)','date'],['to','તારીખ સુધી (ખાલી = ઉપરની સામાન્ય તારીખ)','date'],['imon','ઇજાફાનો માસ (આ કર્મચારીને ઇજાફો ક્યારે મળે છે)','imon']];
+function drawEmps(){document.getElementById('emps').innerHTML=EMP.map((e,i)=>`<div class="ec" data-i="${i}"><button class="x" onclick="delEmp(${i})">🗑</button><b>કર્મચારી ${i+1}</b>${EF.map(([k,l,t])=>`<label>${l}</label>`+(t=='kind'?`<select data-f="${k}"><option value="U"${e[k]!='P'&&e[k]!='D'?' selected':''}>ઉચ્ચતર પગાર ધોરણ તફાવત</option><option value="P"${e[k]=='P'?' selected':''}>પુરા પગારમાં સમાવેશ તફાવત</option><option value="D"${e[k]=='D'?' selected':''}>પગાર તફાવત</option></select>`:t=='role'?`<select data-f="${k}"><option value=""${!e[k]?' selected':''}>શિક્ષકશ્રી ટેબમાં પસંદ કર્યા મુજબ</option>${RO(e[k]||'x')}</select>`:t=='imon'?`<select data-f="${k}"><option value="7"${e[k]!='1'?' selected':''}>જુલાઈ (1 જુલાઈ)</option><option value="1"${e[k]=='1'?' selected':''}>જાન્યુઆરી (1 જાન્યુઆરી)</option></select>`:t=='sel'?`<select data-f="${k}"><option value="E"${e[k]!='N'?' selected':''}>શૈક્ષણિક</option><option value="N"${e[k]=='N'?' selected':''}>બિન-શૈક્ષણિક</option></select>`:`<input data-f="${k}" ${t=='date'?'type=date':''} value="${esc(e[k]||'').replace(/"/g,'&quot;')}">`)).join('')}</div>`).join('')}
 function readEmps(){document.querySelectorAll('.ec').forEach(c=>{const e=EMP[+c.dataset.i];if(!e)return;c.querySelectorAll('[data-f]').forEach(f=>e[f.dataset.f]=f.value.trim())});try{localStorage.setItem('emps4',JSON.stringify(EMP))}catch(x){}}
 function addEmp(o){readEmps();EMP.push(o||{name:'',desig:'',role:'',empno:'',acct:'',grp:'E',lvl:'7',hlvl:'8',paid:'',due:'',from:'',to:''});drawEmps();calc()}
 function delEmp(i){readEmps();EMP.splice(i,1);drawEmps();calc()}
@@ -277,11 +277,11 @@ const W1='શૂન્ય,એક,બે,ત્રણ,ચાર,પાંચ,છ,
 const words=n=>{n=Math.round(n);if(!n)return 'શૂન્ય';const p=[],l=Math.floor(n/100000),t=Math.floor(n%100000/1000),h=Math.floor(n%1000/100),r=n%100;if(l)p.push(W1[l]+' લાખ');if(t)p.push(W1[t]+' હજાર');if(h)p.push(h==2?'બસો':W1[h]+'સો');if(r)p.push(W1[r]);return p.join(' ')};
 const arrPage=(S,x)=>{const a=x.a,e=x.e,T=a.T,P=a.PK,c4=(o,hide)=>P?`<td>${o.b}</td><td>${hide&&!o.d?'':o.d}</td><td>${hide&&!o.h?'':o.h}</td><td>${hide&&!o.m?'':o.m}</td><td>${o.t}</td>`:`<td>${o.b}</td><td>${o.d}</td><td>${o.h}</td><td>${o.t}</td>`,TH=P?'<th>બેઝીક</th><th>મોંઘવારી</th><th>ઘરભાડું</th><th>મેડીકલ</th><th>કુલ</th>':'<th>બેઝીક</th><th>મોંઘવારી</th><th>ઘરભાડું</th><th>કુલ</th>',TP=P?TH.replace('બેઝીક','ફિક્સ'):TH,NC=P?5:4;
  return `<div class="ah"><div>શાળાનું નામ</div><div>:</div><div>શ્રી ${S.school.replace(/^\s*શ્રી\s+/,'')}</div><div>કર્મચારીનું નામ</div><div>:</div><div>શ્રી ${esc(e.name).replace(/^\s*શ્રી\s+/,'')}</div><div>Employee No.</div><div>:</div><div>${esc(e.empno)||'________'}</div></div>
- <div class="at">${P?'પુરા પગારમાં સમાવેશ થતા મળવાપાત્ર પગાર તફાવત પત્રક':S.ord+' ઉચ્ચતર પગાર ધોરણ મંજુર થતા મળવાપાત્ર પગાર તફાવત પત્રક'}</div><div class="ap">${a.from} &nbsp;થી&nbsp; ${a.to}</div>
+ <div class="at">${a.D?'પગાર તફાવત પત્રક':P?'પુરા પગારમાં સમાવેશ થતા મળવાપાત્ર પગાર તફાવત પત્રક':S.ord+' ઉચ્ચતર પગાર ધોરણ મંજુર થતા મળવાપાત્ર પગાર તફાવત પત્રક'}</div><div class="ap">${a.from} &nbsp;થી&nbsp; ${a.to}</div>
  <table class="ar"><thead><tr><th rowspan="2">ક્રમ</th><th rowspan="2">માસ નું નામ</th><th rowspan="2">મોંઘવારી નો દર</th><th colspan="${NC}">ચૂકવવાપાત્ર પગાર વિગત</th><th colspan="${NC}">ચૂકવેલ પગારની વિગત</th><th colspan="${NC}">તફાવતની રકમ</th></tr>
  <tr>${TH+TP+TH}</tr></thead><tbody>${a.rows.map((q,n)=>`<tr><td>${n+1}</td><td>${q.m}</td><td>${q.r}</td>${c4(q.due)}${c4(q.dr,1)}${c4(q.df)}</tr>`).join('')}
  <tr class="hl"><td colspan="3"><b>TOTAL</b></td>${c4(T.due)}${c4(T.dr)}${c4(T.df)}</tr></tbody></table>
- ${a.hra>0||a.H6?`<p>${a.H6?'તારીખ 01/10/2022 પહેલાં 6ઠ્ઠા પગાર પંચ મુજબ બેઝીકના 10 % ઘરભાડું ગણેલ છે. ':''}${a.hra>0?`તારીખ 01/10/2022 થી બેઝીકના ${a.hra} % ઘરભાડું ગણવાનું રહેશે.`:''}</p>`:''}
+ ${a.hra>0||a.H6?`<p>${a.H6?'તારીખ 01/10/2022 પહેલાં 6ઠ્ઠા પગાર પંચ મુજબ બેઝીકના 10 % ઘરભાડું ગણેલ છે (દર વર્ષે ઇજાફાના માસે કાલ્પનિક ઇજાફો ચડાવીને). ':''}${a.hra>0?`તારીખ 01/10/2022 થી બેઝીકના ${a.hra} % ઘરભાડું ગણવાનું રહેશે.`:''}</p>`:''}
  <ol style="font-size:12px"><li>આથી પ્રમાણપત્ર આપવામાં આવે છે કે ઉપરોક્ત બીલની રકમ આ અગાઉ ઉપાડીને જે કર્મચારીને ચૂકવેલ નથી, તેની ખાતરી અત્રેની શાળાના રેકર્ડ પરથી કરી આ પ્રમાણપત્ર આપવામાં આવે છે.</li><li>આ બીલ સાથે તમામ જરૂરી આધારો સામેલ રાખેલ છે.</li><li>આથી પ્રમાણપત્ર આપવામાં આવે છે કે આ બીલના આડા - ઉભા સરવાળા મેં જાતે ચેક કરેલ છે, જે બરાબર માલુમ પડેલ છે.</li></ol>
  <div style="display:flex;justify-content:space-between;margin-top:8mm;font-size:12px"><div>સ્થળ: <b>${S.place}</b> &nbsp; તારીખ: <b>${S.rdate}</b></div><div style="text-align:center;min-width:60mm"><div class="ln"></div>${AUS(S,e)}</div></div>`};
 const GB=[
@@ -548,7 +548,7 @@ return `<p><b>૨૮</b> &nbsp;&nbsp;નિવૃતિના લાભોમા
 <p style="margin-top:3mm">૮ આ સાથે નીચેના દસ્તાવેજો સામેલ છે.</p>
 <div style="display:flex;justify-content:space-between;margin-top:34mm"><div style="padding-left:6mm">કર્મચારીની સહી</div><div>સંચાલકની સહી</div><div>જિલ્લા શિક્ષણાધિકારી<br>પેન્શન મંજુર કરનાર</div></div>`},28]
 ];
-const card2=(id,t)=>`<section class="card" id="c${id}"><div class="bar"><span>${t}</span><span class="bt"><button onclick="pdf('c${id}')">PDF / પ્રિન્ટ</button><button class="shb" onclick="shr('c${id}')">📤 શેર</button></span></div><div class="pg" id="p${id}"></div></section>`;
+const card2=(id,t,xb)=>`<section class="card" id="c${id}"><div class="bar"><span>${t}</span><span class="bt">${xb?`<button onclick="${xb}">📊 Excel</button>`:''}<button onclick="pdf('c${id}')">PDF / પ્રિન્ટ</button><button class="shb" onclick="shr('c${id}')">📤 શેર</button></span></div><div class="pg" id="p${id}"></div></section>`;
 document.getElementById('reps').innerHTML=REPS.map((r,i)=>card2(i,(i+1)+'. '+r[0])).join('');
 document.getElementById('reps3').innerHTML=GB.map((r,n)=>card2('g'+n,'🟩 '+(n+1)+'. '+r[0])).join('');
 document.getElementById('reps4').innerHTML=PEN.map((r,i)=>card2('p'+i,'🏖️ '+(i+1)+'. '+r[0])).join('');
@@ -583,17 +583,18 @@ function calc(){
  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],d1=d=>d.getUTCDate()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();
  readEmps();['gbt','gbm','bank','princ','pmob','recog','oord'].forEach(k=>S[k]=esc(v[k]));S.gbt=S.gbt||(S.ord+' ઉચ્ચતર પગાર ધોરણ એરિયર્સ');S.odate=v.odate?fd(pd(v.odate)):'________';
  const XL=false;const ud=pd(v.aupto),dal=v.da.split('\n').map(l=>l.split(',')).filter(x=>x[0]&&x[1]).map(x=>[pd(x[0].trim()),+x[1]]).sort((a,b)=>a[0]-b[0]),hra=+v.hra||0,Z=()=>({b:0,d:0,h:0,m:0,t:0}),H6=v.hra6!=='0',hr6=f=>H6&&f<U(2022,9,1)?10:hra,mk=(b,r,hr,hb)=>{const d=Math.round(b*r/100),h=Math.round((hb||b)*(hr===undefined?hra:hr)/100);return{b,d,h,m:0,t:b+d+h}};
- const stepTo=(b0,k,cap)=>{let b=b0;for(let j=0;j<k;j++)b=Math.min(cap,b+inc3(b));return b};
- const arrFor=e=>{const paid=+e.paid||+e.pay,from=pd(e.from),to=e.to?pd(e.to):ud;if(!paid||isNaN(from)||isNaN(to))return null;
+ const st6=(b0,kk)=>{let b=b0;for(let j=0;j<kk;j++)b+=Math.ceil(b*0.03/10)*10;return b},stepTo=(b0,k,cap)=>{let b=b0;for(let j=0;j<k;j++)b=Math.min(cap,b+inc3(b));return b};
+ const arrFor=e=>{const paid=
+ +e.paid||+e.pay,from=pd(e.from),to=e.to?pd(e.to):ud;if(!paid||isNaN(from)||isNaN(to))return null;
   const hh=st(e.hlvl),hc=lv[e.hlvl]?lv[e.hlvl][1]:1e9,cc=lv[e.lvl]?lv[e.lvl][1]:1e9;
-  const PK=e.kind=='P',med=+e.med||0;let due0=+e.due;if(PK&&!due0)return null;if(!due0){const tg=paid+inc3(paid),i=hh.findIndex(x=>x>=tg);due0=i>=0?hh[i]:tg}
+  const PK=e.kind=='P',DD=e.kind=='D',med=+e.med||0;let due0=+e.due;if((PK||DD)&&!due0)return null;if(!due0){const tg=paid+inc3(paid),i=hh.findIndex(x=>x>=tg);due0=i>=0?hh[i]:tg}
   const IM=e.imon=='1'?0:6,cdi=x=>{const y=x.getUTCFullYear();return x<U(y,IM,1)?U(y,IM,1):U(y+1,IM,1)},nx2=(()=>{const c=cdi(from);return am(from,6)<=c?c:am(c,12)})(),rows=[],T={due:Z(),dr:Z(),df:Z()};let yy=from.getUTCFullYear(),mo=from.getUTCMonth();
   for(let z=0;z<240;z++){const f=U(yy,mo,1);if(f>to)break;const k=PK?0:(f>=nx2?Math.floor(((yy*12+mo)-(nx2.getUTCFullYear()*12+nx2.getUTCMonth()))/12)+1:0);
    const dim=new Date(Date.UTC(yy,mo+1,0)).getUTCDate(),sd=f<from?from.getUTCDate():1,ed=(to.getUTCFullYear()==yy&&to.getUTCMonth()==mo)?to.getUTCDate():dim,fr=(ed-sd+1)/dim;
-   let r=0;dal.forEach(x=>{if(x[0]<=f)r=x[1]});const hr=hr6(f),s6=f<U(2022,9,1),p6=s6&&+e.paid6>0?Math.round(+e.paid6*fr):0,d6=s6&&+e.due6>0?Math.round(+e.due6*fr):0;
+   let r=0;dal.forEach(x=>{if(x[0]<=f)r=x[1]});const hr=hr6(f),s6=f<U(2022,9,1),p6=s6&&+e.paid6>0?Math.round(st6(+e.paid6,k)*fr):0,d6=s6&&+e.due6>0?Math.round(st6(+e.due6,k)*fr):0;
    let due,dr,df;if(PK){const b=Math.round(due0*fr),d=Math.round(b*r/100),h=Math.round((d6||b)*hr/100),m=Math.round(med*fr),pb=Math.round(paid*fr);due={b,d,h,m,t:b+d+h+m};dr={b:pb,d:0,h:0,m:0,t:pb};df={b:b-pb,d,h,m,t:due.t-pb}}else{due=mk(Math.round(stepTo(due0,k,hc)*fr),r,hr,d6);dr=mk(Math.round(stepTo(paid,k,cc)*fr),r,hr,p6);df=(()=>{const d=due.d-dr.d,h=due.h-dr.h,b=XL?due.t-dr.t:due.b-dr.b;return{b,d,h,m:0,t:b+d+h}})()}
    rows.push({m:MN[mo]+'-'+String(yy).slice(2),r,due,dr,df});[['due',due],['dr',dr],['df',df]].forEach(([q,o])=>['b','d','h','m','t'].forEach(c=>T[q][c]+=o[c]));mo++;if(mo>11){mo=0;yy++}}
-  return{rows,T,PK,hra,H6,from:d1(from),to:d1(to),sc:lv[e.hlvl]?lv[e.hlvl][0]+'-'+lv[e.hlvl][1]:'',due0,paid}};
+  return{rows,T,PK,D:DD,hra,H6,from:d1(from),to:d1(to),sc:lv[e.hlvl]?lv[e.hlvl][0]+'-'+lv[e.hlvl][1]:'',due0,paid}};
  S.emps=EMP.map(e=>({e,a:arrFor(e)})).filter(x=>x.a);S.gpr=S.emps.length>0&&S.emps.every(x=>rolePr(x.e,S));
  const G={E:Z(),N:Z(),A:Z()};S.emps.forEach(x=>['b','d','h','m','t'].forEach(c=>{const o=x.a.T.df[c];G[x.e.grp=='N'?'N':'E'][c]+=o;G.A[c]+=o}));S.G=G;S.arT=String(G.A.t);window.__pay=pay;window.__upd=upd.toISOString().slice(0,10);
  document.getElementById('res').innerHTML=`ઉ.પ.ધો. તારીખ: <b>${S.upd}</b><br>હાલનો પગાર <b>${S.pay}</b> → ઉચ્ચતર પગાર <b>${S.new}</b><br>${S.nxt} થી પગાર: <b>${S.pay2}</b><br>પગાર તફાવત (એરિયર્સ): <b>₹ ${S.arT}</b> (${S.emps.length} કર્મચારી)`+((!hi.length||!cur.length||isNaN(np))?'<br>⚠ લેવલ કોષ્ટક તપાસો':'');
@@ -626,10 +627,10 @@ function calc(){
   document.getElementById('penres').innerHTML=document.getElementById('res4').innerHTML=ph}
  const fill=(id,html,t,land,gb)=>{const p=document.getElementById(id);p.style.zoom=1;p.innerHTML=SH(S,html,t,land,gb);const inn=p.querySelector('.in'),A=((land?209:296)-7-9-16-5)*3.7795,au=inn.querySelector(':scope>.aub');let h=inn.offsetHeight;if(au&&h<A-2){au.style.marginTop=(parseFloat(getComputedStyle(au).marginTop)+A-h-2)+'px';h=inn.offsetHeight}if(h>A)inn.style.zoom=Math.max(.72,A/h)};
  REPS.forEach((r,n)=>fill('p'+n,r[1](S),r[0],r[2]));
- document.getElementById('reps2').innerHTML=S.emps.length?card2('af','📨 ફોરવર્ડિંગ લેટર')+S.emps.map((x,k)=>card2('a'+k,'📑 '+(k+1)+'. '+esc(x.e.name))).join(''):'<div class="box">એરિયર્સ માટે “ડેટા એન્ટ્રી” ટેબમાં કર્મચારી ઉમેરો અને બેઝીક, તારીખ ભરો.</div>';
+ document.getElementById('reps2').innerHTML=S.emps.length?'<div class="box noprint" style="text-align:center"><button onclick="xls(\'all\')" style="padding:9px 16px;font:inherit;border-radius:6px;border:0;background:#17375e;color:#fff;cursor:pointer">📊 બધા કર્મચારીનું Excel (તફાવત પત્રક)</button></div>'+card2('af','📨 ફોરવર્ડિંગ લેટર')+S.emps.map((x,k)=>card2('a'+k,'📑 '+(k+1)+'. '+esc(x.e.name),'xls('+k+')')).join(''):'<div class="box">એરિયર્સ માટે “ડેટા એન્ટ્રી” ટેબમાં કર્મચારી ઉમેરો અને બેઝીક, તારીખ ભરો.</div>';
  S.emps.forEach((x,k)=>fill('pa'+k,arrPage(S,x),'પગાર તફાવત',true));if(S.emps.length)fill('paf',FWDA(S),'ફોરવર્ડિંગ લેટર');
  GB.forEach((r,n)=>fill('pg'+n,r[1](S),r[0],r[2],1));const fillP=(id,html,pg)=>{const p=document.getElementById(id);p.style.zoom=1;p.innerHTML=PSH(html,pg);const inn=p.querySelector('.in'),A=(296-12-10-10)*3.7795;const h=inn.offsetHeight;if(h>A)inn.style.zoom=Math.max(.6,A/h)};PEN.forEach((r,n)=>fillP('pp'+n,r[1](S),r[2]));
- document.getElementById('res2').innerHTML=document.getElementById('res3').innerHTML=document.getElementById('res').innerHTML;fitZoom();
+ document.getElementById('res2').innerHTML=document.getElementById('res3').innerHTML=document.getElementById('res').innerHTML;fitZoom();window.__S=S;
 }
 let tm;document.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{try{calc()}catch(e){document.getElementById('res').textContent='⚠ વિગત તપાસો'}},250)});
 function prep(x){document.body.classList.add('one');document.querySelectorAll('.card').forEach(e=>e.classList.toggle('pr',x[0]=='@'?!!e.closest('#'+x.slice(1)):e.id==x));['rp','rp2','rp3','rp4'].forEach(id=>{const e=document.getElementById(id);e.classList.toggle('hid',!e.querySelector('.card.pr'))})}
@@ -658,6 +659,53 @@ async function mkPdf(cards){
   let iw=w,ih=w*cv.height/cv.width;if(ih>H){ih=H;iw=H*cv.width/cv.height}
   doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',(w-iw)/2,0,iw,ih,undefined,'FAST')}
  return doc}
+
+/* ---------- એરિયર્સ તફાવત પત્રક – Excel ---------- */
+const xn=x=>{const n=Number(String(x==null?'':x).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const xc=i=>{let t='';i++;while(i>0){const m=(i-1)%26;t=String.fromCharCode(65+m)+t;i=Math.floor((i-1)/26)}return t};
+async function xlsLib(){if(!window.XLSX)await ldjs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}
+function xlsSheet(S,x){
+ const a=x.a,e=x.e,P=a.PK,NC=P?5:4,K=P?['b','d','h','m','t']:['b','d','h','t'],rows=a.rows,H0=6,n=rows.length,W=3+3*NC;
+ const aoa=[[S.school.replace(/&amp;/g,'&')],[a.D?'પગાર તફાવત પત્રક':P?'પુરા પગારમાં સમાવેશ થતા મળવાપાત્ર પગાર તફાવત પત્રક':S.ord+' ઉચ્ચતર પગાર ધોરણ મંજુર થતા મળવાપાત્ર પગાર તફાવત પત્રક'],['કર્મચારીનું નામ',e.name,'','Employee No.',e.empno||'','સમયગાળો',a.from+' થી '+a.to],[]];
+ const h1=['ક્રમ','માસ નું નામ','મોંઘવારી નો દર'];['ચૂકવવાપાત્ર પગાર વિગત','ચૂકવેલ પગારની વિગત','તફાવતની રકમ'].forEach(t=>{h1.push(t);for(let i=1;i<NC;i++)h1.push('')});aoa.push(h1);
+ const sub=P?['બેઝીક','મોંઘવારી','ઘરભાડું','મેડીકલ','કુલ']:['બેઝીક','મોંઘવારી','ઘરભાડું','કુલ'],h2=['','',''];[0,1,2].forEach(g=>sub.forEach((t,i)=>h2.push(g==1&&P&&i==0?'ફિક્સ':t)));aoa.push(h2);
+ rows.forEach((q,i)=>{aoa.push([i+1,String(q.m).replace(/<[^>]*>/g,''),String(q.r)].concat(Array(3*NC).fill('')))});
+ aoa.push(['','TOTAL',''].concat(Array(3*NC).fill('')));
+ const ws=XLSX.utils.aoa_to_sheet(aoa),fr=H0+1,lr=H0+n,tr=lr+1;
+ const put=(r,c,v,f)=>{const o={t:'n',v:v,z:'#,##0'};if(f)o.f=f;ws[xc(c)+r]=o};
+ const grp=[['due',3],['dr',3+NC],['df',3+2*NC]];
+ rows.forEach((q,i)=>{const r=fr+i;
+  [0,1].forEach(g=>{const o=q[grp[g][0]],c0=grp[g][1];K.forEach((k,j)=>{
+    if(k=='t'){const sm=K.slice(0,-1).reduce((t,kk)=>t+xn(o[kk]),0);const sf=xc(c0)+r+':'+xc(c0+NC-2)+r;put(r,c0+j,sm,'SUM('+sf+')')}
+    else put(r,c0+j,xn(o[k]))})});
+  K.forEach((k,j)=>{const dd=xc(grp[0][1]+j)+r,pp=xc(grp[1][1]+j)+r;put(r,grp[2][1]+j,xn(q.due[k])-xn(q.dr[k]),dd+'-'+pp)})});
+ grp.forEach(([g,c0])=>K.forEach((k,j)=>{const col=xc(c0+j);put(tr,c0+j,xn(a.T[g][k]),'SUM('+col+fr+':'+col+lr+')')}));
+ ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:W-1}},{s:{r:1,c:0},e:{r:1,c:W-1}},{s:{r:H0-2,c:0},e:{r:H0-1,c:0}},{s:{r:H0-2,c:1},e:{r:H0-1,c:1}},{s:{r:H0-2,c:2},e:{r:H0-1,c:2}}].concat([0,1,2].map(g=>({s:{r:H0-2,c:3+g*NC},e:{r:H0-2,c:2+(g+1)*NC}})));
+ ws['!cols']=[{wch:6},{wch:18},{wch:10}].concat(Array(3*NC).fill({wch:11}));
+ ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:tr-1,c:W-1}});
+ return ws}
+function xlsName(wb,t,i){let b=String(t).replace(/[\\\/?*\[\]:]/g,'').trim().slice(0,26)||'કર્મચારી';let nm=b,k=1;while(wb.SheetNames.includes(nm))nm=b+'_'+(++k);return nm}
+async function xlsOut(wb,fn){
+ const out=XLSX.write(wb,{bookType:'xlsx',type:'array',cellStyles:true}),mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',blob=new Blob([out],{type:mime}),file=new File([blob],fn,{type:mime});
+ if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:fn});toast('✅ શેર થયું',2000);return}
+  catch(e){if(e&&e.name==='AbortError'){toast('શેર રદ કર્યું',1500);return}
+   if(e&&e.name==='NotAllowedError'){toast('Excel તૈયાર છે.',0,'📤 હવે શેર કરો',()=>navigator.share({files:[file],title:fn}).catch(()=>{}));return}}}
+ const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=fn;document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},4000);
+ toast('✅ Excel ફાઇલ ડાઉનલોડ થઈ (Downloads ફોલ્ડર)',4000)}
+async function xls(k){
+ const S=window.__S;if(!S||!S.emps.length){toast('પહેલાં એરિયર્સ માટે કર્મચારી ઉમેરો',2500);return}
+ toast('Excel તૈયાર થાય છે…',0);
+ try{await xlsLib();const wb=XLSX.utils.book_new(),list=k==='all'?S.emps:[S.emps[k]];
+  if(k==='all'){const aoa=[['ક્રમ','કર્મચારીનું નામ','હોદ્દો','સમયગાળો','ચૂકવવાપાત્ર કુલ','ચૂકવેલ કુલ','તફાવત કુલ']];
+   list.forEach((x,i)=>aoa.push([i+1,x.e.name,x.e.desig||'',x.a.from+' થી '+x.a.to,xn(x.a.T.due.t),xn(x.a.T.dr.t),xn(x.a.T.df.t)]));
+   aoa.push(['','TOTAL','','','','','']);const ws=XLSX.utils.aoa_to_sheet(aoa),n=list.length;
+   [4,5,6].forEach(c=>{const col=xc(c);ws[col+(n+2)]={t:'n',v:list.reduce((t,x)=>t+xn(['due','dr','df'].map(g=>x.a.T[g].t)[c-4]),0),f:'SUM('+col+'2:'+col+(n+1)+')',z:'#,##0'}});
+   for(let r=2;r<=n+1;r++)[4,5,6].forEach(c=>{const o=ws[xc(c)+r];if(o)o.z='#,##0'});
+   ws['!cols']=[{wch:6},{wch:30},{wch:14},{wch:26},{wch:16},{wch:14},{wch:14}];XLSX.utils.book_append_sheet(wb,ws,'સારાંશ')}
+  list.forEach((x,i)=>XLSX.utils.book_append_sheet(wb,xlsSheet(S,x),xlsName(wb,x.e.name,i)));
+  await xlsOut(wb,k==='all'?'એરિયર્સ_પગાર_તફાવત.xlsx':String(list[0].e.name).replace(/[\\\/:*?"<>|]+/g,'').trim().replace(/\s+/g,'_')+'_પગાર_તફાવત.xlsx')
+ }catch(e){console.error(e);toast('⚠ Excel બની શકી નહીં (ઇન્ટરનેટ તપાસો)',5000)}}
 let shBusy=false;
 async function shr(x){
  if(shBusy)return;
